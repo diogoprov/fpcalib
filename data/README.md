@@ -22,3 +22,23 @@ without rerunning the multi-hour simulation.
 The interval bounds and coverage flags for `occuFP` are NA on the degenerate
 (singular-Hessian) fits, so occuFP coverage and bias are scored only over the
 fits that produced a finite interval.
+
+## The nightjar example
+
+- `nightjar_verified_stage.csv`: one row per verified recording of the
+  curiango data of crywolf (1,199 rows). Columns: `site` (recorder code),
+  `time` (start of the one-minute recording, local time, `YYYY-MM-DD HH:MM:SS`),
+  and `stage`, the stage of selection for verification: `random` (960
+  recordings, about 1% of those at each site, drawn at random) or `added` (239
+  recordings added afterwards to increase the number of presences, chosen with
+  the scores of a BirdNET run). The annotations themselves (`y`) are in
+  `crywolf::curiango$verified`; the two tables join on `site` and `time`.
+- `nightjar_fits.rds`: the six fits of the main analysis, with the random draw
+  as verified data (`analysis/15_nightjar.R`). Each element of `fits` holds the
+  false-positive formula, the threshold, the posterior summary table and the
+  sampler diagnostics.
+- `nightjar_fit_random_repeat.rds`: a repeat of the fit with fp ~ temp + rh at
+  the threshold of 0.2, with 4 threads per chain instead of 2.
+- `nightjar_fits_all.rds`: the same six fits with all 1,199 verified
+  recordings (the sensitivity analysis), and `nightjar_fits_all_rerun.rds`, a
+  repeat of them.

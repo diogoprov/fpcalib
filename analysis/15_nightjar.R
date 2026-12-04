@@ -6,13 +6,23 @@
 # ~ temp + rh + moon, detection ~ bio + aci, recorder random intercept, 4 chains
 # of 1000 + 1000 iterations, seed 1. About 9 min per fit on 16 cores.
 #
+# VERIFIED=random (default) uses as verified data only the 960 recordings drawn
+# at random, as in the main analysis, and writes data/nightjar_fits.rds.
+# VERIFIED=all uses all 1,199 verified recordings, as in the sensitivity
+# analysis, and writes data/nightjar_fits_all.rds (see R/nightjar_data.R).
+# REPEAT=1 refits only fp ~ temp + rh at 0.2 of the random draw with 4 threads
+# per chain instead of 2, which changes the order of the parallel sums and so
+# the trajectory of the sampler (same seed, same target acceptance rate of
+# 0.95, the default of fp_occu()). It is the repeat reported in Appendix S1.6
+# (data/nightjar_fit_random_repeat.rds).
+#
 # Uses crywolf 1.9.0, the version cited in the manuscript, from a private
 # library so that the version installed for 07-12 is untouched:
 #   R CMD INSTALL -l .lib-crywolf-1.9.0 <crywolf source at tag v1.9.0>
 #   RENV_ACTIVATE_PROJECT=FALSE Rscript analysis/15_nightjar.R [output.rds]
-# The default output is data/nightjar_fits.rds. Given another file name, the
-# script also reports the largest difference in posterior means from the
-# stored data/nightjar_fits.rds (a reproduction check).
+# Given another output file name, the script also reports the largest
+# difference in posterior means from the stored fits of the same verified data
+# (a reproduction check).
 # SMOKE=1 runs one short fit only, to test the script.
 # Run with the COMPENDIUM ROOT as the working directory.
 # =============================================================================
@@ -21,12 +31,19 @@ library(crywolf)
 stopifnot(packageVersion("crywolf") == "1.9.0")
 source("R/nightjar_data.R")
 
+verified <- Sys.getenv("VERIFIED", "random")
+repeat_fit <- Sys.getenv("REPEAT") == "1"
+stored <- file.path("data", if (verified == "random") "nightjar_fits.rds" else "nightjar_fits_all.rds")
 out_file <- commandArgs(TRUE)[1]
-if (is.na(out_file)) out_file <- file.path("data", "nightjar_fits.rds")
+if (is.na(out_file)) out_file <- if (repeat_fit) file.path("data", "nightjar_fit_random_repeat.rds") else stored
 smoke <- Sys.getenv("SMOKE") == "1"
-nj <- nightjar_data()
+nj <- nightjar_data(verified)
+message(sprintf("verified recordings (%s): %d, %d with the species, in %d site-nights",
+                verified, nrow(nj$verified), sum(nj$verified$y),
+                length(unique(nj$verified$site_night))))
 runs <- rbind(data.frame(fp = "~ 1", threshold = c(0.2, 0.4, 0.6, 0.8), threads = 4),
               data.frame(fp = "~ temp + rh", threshold = c(0.2, 0.4), threads = 2))
+if (repeat_fit) runs <- data.frame(fp = "~ temp + rh", threshold = 0.2, threads = 4)
 if (smoke) runs <- runs[1, ]
 
 fit_one <- function(fp, th, threads) {
@@ -52,11 +69,10 @@ fits <- lapply(seq_len(nrow(runs)), function(k) {
                   as.integer(r$diagnostics$divergences)))
   r
 })
-res <- list(fits = fits, crywolf_version = as.character(packageVersion("crywolf")),
-            date = Sys.time())
+res <- list(fits = fits, verified = verified,
+            crywolf_version = as.character(packageVersion("crywolf")), date = Sys.time())
 
-stored <- file.path("data", "nightjar_fits.rds")
-if (normalizePath(out_file, mustWork = FALSE) != normalizePath(stored) && file.exists(stored)) {
+if (!repeat_fit && normalizePath(out_file, mustWork = FALSE) != normalizePath(stored) && file.exists(stored)) {
   old <- readRDS(stored)$fits
   res$check <- do.call(rbind, lapply(fits, function(r) {
     o <- Filter(\(f) f$fp == r$fp && f$threshold == r$threshold, old)[[1]]$table

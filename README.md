@@ -95,7 +95,7 @@ fraction of sites verified:
 | `11_obsconfirm_clare.R` | the design of 08 with false positives on the occupancy covariate itself (correlation 1.0), effects 0.5, 1.0 and 1.5, plus an occupancy model that ignores false positives | `data/fp_obsconfirm_clare_results.rds` |
 | `13_fig4_caterpillars.R` | Figure 4: per-replicate intervals of four cells of `01` | `manuscript/figures/Fig4_*` |
 | `14_figs_3_5_6.R` | Figures 3 (the three regimes), 5 (coverage of b1 against verification, four models) and 6 (the intensity grid), from the summaries only | `manuscript/figures/Fig3_*`, `Fig5_*`, `Fig6_*` |
-| `15_nightjar.R` | the nightjar example: six fits of crywolf 1.9.0 to its curiango data, at four classifier thresholds | `data/nightjar_fits.rds` |
+| `15_nightjar.R` | the nightjar example: six fits of crywolf 1.9.0 to its curiango data, at four classifier thresholds, with the random draw of verified recordings (main analysis) or all of them (`VERIFIED=all`, sensitivity analysis) | `data/nightjar_fits.rds`, `data/nightjar_fits_all.rds`, `data/nightjar_fit_random_repeat.rds` |
 | `16_fig7_nightjar.R` | Figure 7: the nightjar example by threshold | `manuscript/figures/Fig7_*` |
 
 All Stan fits used four chains of 1,000 warm-up and 1,000 sampling iterations,

@@ -41,7 +41,8 @@ pc_reps <- readRDS("data/fp_positive_control_results.rds")
 int  <- readRDS("data/fp_intensity_summary.rds")
 int_reps <- readRDS("data/fp_intensity_results.rds")
 rev  <- readRDS("data/fp_revision_summary.rds")
-nj   <- readRDS("data/nightjar_fits.rds")
+nj   <- readRDS("data/nightjar_fits.rds")      # random draw of verified recordings
+nj_all <- readRDS("data/nightjar_fits_all.rds") # all 1,199 (sensitivity analysis)
 
 # numbers as the manuscript prints them: half rounded up, a true minus sign,
 # an explicit plus where the text gives one, en-dash ranges
@@ -295,29 +296,46 @@ ci <- \(r) paste0(num(r$mean), " (", num(r$lower), " to ", num(r$upper), ")")
 # estimates, so the nightjar estimates are checked within that tolerance; the
 # diagnostics describe the stored fits and are checked exactly
 claim_nj <- \(...) claim(..., tol = 0.01)
+# the sensitivity analysis with all 1,199 verified recordings
+tab_all <- map_dfr(nj_all$fits, \(f) mutate(f$table, fp = f$fp, threshold = f$threshold))
+get_all <- \(v, th, fp = "~ 1") filter(tab_all, variable == v, threshold == th, .data$fp == !!fp)
+# detection rate of the verified process across thresholds, constant-rate fits
+pv <- filter(tab, variable == "p_verified", fp == "~ 1")$mean
+pv_all <- filter(tab_all, variable == "p_verified", fp == "~ 1")$mean
 # classifier scores of the curiango data, from crywolf (installed for 15_nightjar.R)
 conf <- local({ e <- new.env(); data("curiango", package = "crywolf", envir = e,
                  lib.loc = c(".lib-crywolf-1.9.0", .libPaths())); e$curiango$minutes$conf_custom })
 claim("Results 11", "fell from 6.8% at a threshold of 0.2 to 0.6% at 0.8", "6.8% to 0.6%",
       paste0(pct(mean(conf >= 0.2), 1), "% to ", pct(mean(conf >= 0.8), 1), "%"))
-claim_nj("Results 11", "mean false-positive rate per recording fell from 2.60% to 0.06%", "2.60% to 0.06%",
+claim_nj("Results 11", "the mean false-positive rate per recording fell from 2.55% to 0.08%", "2.55% to 0.08%",
       paste0(pct(get("p10_bar", 0.2)$mean, 2), "% to ", pct(get("p10_bar", 0.8)$mean, 2), "%"))
-claim_nj("Results 11", "temperature effect changed sign, to 0.16 (95% credible interval 0.05 to 0.28)",
-      "0.16 (0.05 to 0.28)", ci(get("occ_temp", 0.2)))
-claim_nj("Results 11", "intercept of the verified process ... fell from 0.94 (0.70 to 1.20) at 0.4",
-      "0.94 (0.70 to 1.20)", ci(get("verified_(Intercept)", 0.4)))
-claim_nj("Results 11", "to 0.14 (−0.05 to 0.34)", "0.14 (−0.05 to 0.34)",
+claim_nj("Results 11", "the temperature effect changed sign, to 0.17 (95% credible interval 0.05 to 0.29",
+      "0.17 (0.05 to 0.29)", ci(get("occ_temp", 0.2)))
+claim_nj("Results 11", "intercept of the verified process ... fell from −0.82 (−1.22 to −0.46) at 0.4",
+      "−0.82 (−1.22 to −0.46)", ci(get("verified_(Intercept)", 0.4)))
+claim_nj("Results 11", "to −1.68 (−2.02 to −1.36)", "−1.68 (−2.02 to −1.36)",
       ci(get("verified_(Intercept)", 0.2)))
-claim_nj("Results 12", "false positives ... rose with temperature (0.27 on the logit scale, 0.21 to 0.34)",
-      "0.27 (0.21 to 0.34)", ci(get("fp_temp", 0.2, "~ temp + rh")))
-claim_nj("Results 12", "temperature effect on nightly use shrank from 0.16 to 0.09", "0.09",
-      num(get("occ_temp", 0.2, "~ temp + rh")$mean))
-claim_nj("Results 12", "the false-positive rate fell with humidity (−0.38, −0.49 to −0.26)",
-      "−0.38 (−0.49 to −0.26)", ci(get("fp_rh", 0.4, "~ temp + rh")))
-dg <- map_dfr(nj$fits, \(f) as_tibble(f$diagnostics[c("max_rhat", "divergences")]))
-claim("Results 12", "potential scale reduction factor at or below 1.011", "1.011",
-      num(max(dg$max_rhat), 3))
-claim("Results 12", "with no divergent transitions", "0", as.character(sum(dg$divergences)))
+claim_nj("Results 11", "With all 1,199 verified recordings, the temperature effect at 0.2 was almost the same (0.16, 0.05 to 0.28)",
+      "0.16 (0.05 to 0.28)", ci(get_all("occ_temp", 0.2)))
+claim_nj("Results 11", "0.54 to 0.74 across thresholds against 0.16 to 0.32 with the random draw alone",
+      "0.54 to 0.74 against 0.16 to 0.32",
+      paste(num(min(pv_all)), "to", num(max(pv_all)), "against", num(min(pv)), "to", num(max(pv))))
+claim_nj("Results 12", "false positives at the threshold of 0.2 rose with temperature (0.25 on the logit scale, 0.18 to 0.32)",
+      "0.25 (0.18 to 0.32)", ci(get("fp_temp", 0.2, "~ temp + rh")))
+claim_nj("Results 12", "The temperature effect on nightly use shrank from 0.17 to 0.10", "0.17 to 0.10",
+      paste(num(get("occ_temp", 0.2)$mean), "to", num(get("occ_temp", 0.2, "~ temp + rh")$mean)))
+claim_nj("Results 12", "At 0.4, the false-positive rate fell with humidity (−0.38, −0.50 to −0.25)",
+      "−0.38 (−0.50 to −0.25)", ci(get("fp_rh", 0.4, "~ temp + rh")))
+dg <- map_dfr(nj$fits, \(f) tibble(fp = f$fp, threshold = f$threshold,
+                                   max_rhat = f$diagnostics$max_rhat,
+                                   divergences = f$diagnostics$divergences))
+ok_fits <- filter(dg, !(fp == "~ temp + rh" & threshold == 0.2))
+bad_fit <- filter(dg, fp == "~ temp + rh", threshold == 0.2)
+claim("Results 12", "Five of the six fits had R̂ ≤ 1.01", "1.01", num(max(ok_fits$max_rhat), 2))
+claim("Results 12", "and at most two divergent transitions", "2", as.character(max(ok_fits$divergences)))
+claim("Results 12", "The fit with the false-positive rate modelled at 0.2 had 19 divergent transitions",
+      "19", as.character(bad_fit$divergences))
+claim("Results 12", "and R̂ up to 1.02", "1.02", num(bad_fit$max_rhat, 2))
 ```
 
 ## Sampling behaviour
