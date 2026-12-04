@@ -76,6 +76,13 @@ run in seconds without them.
     in the estimates reported in the text. crywolf 1.9.0 is installed in a private library,
     `.lib-crywolf-1.9.0/`, as the header of the script shows.
 16. `16_fig7_nightjar.R`: Figure 7 of the manuscript from the fits of 15.
+17. `17_random_fp_structured.R`: the site random effect on the false-positive
+    rate fitted with 2,000 + 2,000 iterations to the 400 datasets of the four
+    structured core cells of 07 (December 2026 review, comment c623: does a
+    rate that varies among sites at random, without the covariate it tracks,
+    recover the environmental effect?). Paired with the constant-rate and
+    fp ~ x fits of 07. Writes `data/fp_revision_rfp_struct_results.rds`.
+    Run on EC2 spot instances.
 
 `manuscript/reproduce.qmd` draws Figures 3 to 7 and recomputes every number
 reported in the Results and Discussion of the manuscript from `data/`, in

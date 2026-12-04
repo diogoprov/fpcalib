@@ -97,6 +97,7 @@ fraction of sites verified:
 | `14_figs_3_5_6.R` | Figures 3 (the three regimes), 5 (coverage of b1 against verification, four models) and 6 (the intensity grid), from the summaries only | `manuscript/figures/Fig3_*`, `Fig5_*`, `Fig6_*` |
 | `15_nightjar.R` | the nightjar example: six fits of crywolf 1.9.0 to its curiango data, at four classifier thresholds, with the random draw of verified recordings (main analysis) or all of them (`VERIFIED=all`, sensitivity analysis) | `data/nightjar_fits.rds`, `data/nightjar_fits_all.rds`, `data/nightjar_fit_random_repeat.rds` |
 | `16_fig7_nightjar.R` | Figure 7: the nightjar example by threshold | `manuscript/figures/Fig7_*` |
+| `17_random_fp_structured.R` | the site random effect on the false-positive rate, 2,000 + 2,000 iterations, on the 400 datasets of the four structured core cells of `07`, paired with its constant-rate and fp ~ x fits | `data/fp_revision_rfp_struct_results.rds` |
 
 All Stan fits used four chains of 1,000 warm-up and 1,000 sampling iterations,
 with a target acceptance rate of 0.95, parallelized across fits with **furrr**.
