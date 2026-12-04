@@ -60,11 +60,18 @@ run in seconds without them.
 14. `14_figs_3_5_6.R`: Figures 3, 5 and 6 of the manuscript from the
     summaries of 01, 03, 04 and 05.
 15. `15_nightjar.R`: the nightjar example, six fits of crywolf 1.9.0 to the
-    curiango data of that package (about 9 min each on 16 cores). Writes
-    `data/nightjar_fits.rds`, the fits reported in the manuscript; given another
-    output file, it compares the new fits with the stored ones. Runs with the
-    same seed are not bitwise identical, as the likelihood is summed in
-    parallel within each chain: `data/nightjar_fits_rerun.rds`, a repeat on
+    curiango data of that package (about 9 min each on 16 cores). The verified
+    recordings were selected in two stages: 960 drawn at random and 239 added
+    with classifier scores (`data/nightjar_verified_stage.csv`). By default the
+    script uses the random draw only and writes `data/nightjar_fits.rds`, the
+    fits of the main analysis and of Figure 7. `VERIFIED=all` uses all 1,199
+    recordings and writes `data/nightjar_fits_all.rds`, the sensitivity
+    analysis. `REPEAT=1` refits fp ~ temp + rh at 0.2 of the random draw with
+    4 threads per chain instead of 2 (`data/nightjar_fit_random_repeat.rds`,
+    Appendix S1.6). Given another output file, the script compares the new fits
+    with the stored ones. Runs with the same seed are not bitwise identical, as
+    the likelihood is summed in parallel within each chain:
+    `data/nightjar_fits_all_rerun.rds`, a repeat of the 1,199-recording fits on
     2026-10-29, differs by up to 0.035 in the posterior means and by up to 0.01
     in the estimates reported in the text. crywolf 1.9.0 is installed in a private library,
     `.lib-crywolf-1.9.0/`, as the header of the script shows.

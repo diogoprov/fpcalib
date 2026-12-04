@@ -1,7 +1,8 @@
 # =============================================================================
 # 16_fig7_nightjar.R
 # Figure 7 of the manuscript: the nightjar example by classifier threshold,
-# from the fits of 15_nightjar.R (data/nightjar_fits.rds).
+# from the fits of 15_nightjar.R with the random draw of verified recordings
+# (data/nightjar_fits.rds).
 # Run with the COMPENDIUM ROOT as the working directory.
 # =============================================================================
 library(tidyverse)

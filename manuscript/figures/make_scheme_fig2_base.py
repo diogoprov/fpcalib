@@ -83,7 +83,7 @@ x0, dx = 150, 110
 sites = 8
 z      = [1, 1, 1, 0, 1, 0, 0, 0]          # occupancy falls with x (β1 < 0)
 conf   = [0, 0, 0, 0, 1, 1, 2, 2]          # soundalikes rise with w (correlated with x)
-ver    = [1, 0, 1, 0, 0, 1, 0, 1]          # verified sites
+ver    = [1, 0, 1, 1, 0, 1, 0, 1]          # verified sites, drawn regardless of the classifier
 K = 8
 rnd = random.Random(11)
 y_bird, y_rec, y_det = 120, 205, 300
@@ -127,7 +127,7 @@ leg(ly,       lambda y: bird(lx + 26, y + 2, 0.62, INK), "species present (z = 1
 leg(ly + 46,  lambda y: bird(lx + 26, y + 2, 0.62, ORANGE, dashed=True), "soundalike, rises along w (correlated with x)")
 leg(ly + 92,  lambda y: cell(lx + 18, y - 6, "T"), "true detection (p<tspan dy='5' font-size='17'>11</tspan>)")
 leg(ly + 132, lambda y: cell(lx + 18, y - 6, "F"), "false positive (p<tspan dy='5' font-size='17'>10</tspan>)")
-leg(ly + 172, lambda y: headphones(lx + 26, y - 8), "verified clips (certain)")
+leg(ly + 172, lambda y: headphones(lx + 26, y - 8), "verified occasions (independent of classifier)")
 
 # models -> target
 mx, my = 1120, 330
