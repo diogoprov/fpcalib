@@ -48,28 +48,36 @@ f3 <- summ_main |>
          regime = factor(regime, rev(regimes)),
          param = factor(param, c("p10", "b1"),
                         c("False*'-'*positive~rate~italic(p)[10]",
-                          "Environmental~effect~beta[1]")))
-# means labelled beyond the spread of their cells, rounding half up (0.945 -> 0.95)
+                          "Environmental~effect~beta[1]")),
+         # each model on its own line inside the regime band (design of 11/12/2026)
+         y = as.numeric(regime) + if_else(fw == names(fw_cols)[1], -0.17, 0.17))
+# means of the four conditions of each regime, printed in a fixed column right of
+# the axis so that they never sit on the points
 f3_mean <- f3 |>
-  summarise(lab_x = if_else(mean(value) > 0.5, min(value) - 0.03, max(value) + 0.03),
-            value = mean(value), .by = c(regime, param, fw)) |>
-  mutate(label = sprintf("%.2f", round(value + 1e-9, 2)),
-         hjust = if_else(value > 0.5, 1, 0))
-dodge3 <- position_dodge(width = 0.45)
+  summarise(value = mean(value), .by = c(regime, param, fw, y)) |>
+  mutate(label = sprintf("%.2f", round(value + 1e-9, 2)))
+# 0.95 +/- 2 Monte Carlo SE for 100 replicates (the structured conditions have
+# 300, so their band would be narrower): coverages inside it are indistinguishable
+# from nominal
+mc_band <- 0.95 + c(-2, 2) * sqrt(0.95 * 0.05 / 100)
 
-fig3 <- ggplot(f3, aes(value, regime, colour = fw, shape = fw)) +
-  geom_vline(xintercept = 0.95, linetype = "dashed", linewidth = 0.4, colour = ink) +
-  geom_point(position = dodge3, size = 1.2, alpha = 0.45) +
-  geom_point(data = f3_mean, position = dodge3, size = 3) +
-  geom_text(data = f3_mean, aes(x = lab_x, label = label, hjust = hjust),
-            position = dodge3, size = 3, colour = ink, show.legend = FALSE) +
+fig3 <- ggplot(f3, aes(value, y, colour = fw, shape = fw)) +
+  annotate("rect", xmin = mc_band[1], xmax = min(1, mc_band[2]), ymin = -Inf,
+           ymax = Inf, fill = "#e6e5e1") +
+  geom_vline(xintercept = 0.95, linewidth = 0.4, colour = ink) +
+  geom_point(size = 1.6, alpha = 0.5) +
+  geom_point(data = f3_mean, size = 3.2) +
+  geom_text(data = f3_mean, aes(x = 1.04, label = label), hjust = 0, size = 3,
+            show.legend = FALSE) +
   facet_wrap(~param, labeller = label_parsed) +
   scale_colour_manual(values = fw_cols, name = NULL) +
   scale_shape_manual(values = fw_shp, name = NULL) +
-  scale_x_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.2)) +
+  scale_x_continuous(breaks = seq(0, 1, 0.2), expand = expansion(add = c(0.02, 0))) +
+  scale_y_continuous(breaks = seq_along(levels(f3$regime)), labels = levels(f3$regime)) +
+  coord_cartesian(xlim = c(0, 1.13), clip = "off") +
   labs(x = "Coverage of the 95% interval", y = NULL) +
   theme(panel.grid.major.y = element_blank(), panel.spacing.x = unit(1.5, "lines"))
-save_fig(fig3, "Fig3_coverage_regimes", 3.125)
+save_fig(fig3, "Fig3_coverage_regimes", 3.2)
 
 # Figure 5 -----------------------------------------------------------------------
 mod_cols <- c("Constant" = "#8c8b87", "Proxy of w" = "#eda100",

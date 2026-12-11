@@ -80,7 +80,7 @@ mw <- rev$main_width_rmse
 
 ## Figure 3: the three false-positive regimes
 
-```{r fig3, fig.width=7, fig.height=3.125}
+```{r fig3, fig.width=7, fig.height=3.2}
 # each script runs in its own environment, so its objects stay out of the way
 run <- function(script) { e <- new.env(); source(script, local = e); e }
 figs356 <- run("analysis/14_figs_3_5_6.R")
