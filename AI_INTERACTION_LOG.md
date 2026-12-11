@@ -7,10 +7,12 @@ requirements. Maintain it as a running file.
 - **Project:** Bayesian false-positive occupancy calibration (fpcalib), and the
   revision of JAV-03737 (Journal of Avian Biology), which shares the same
   false-positive occupancy model.
-- **AI tool:** Claude (Anthropic), via the Claude / Cowork interface. Model
-  identifier `claude-opus-4-8` for the 2026-08 sessions; the 2026-09 session was
-  switched to `claude-opus-5` partway through, and the 2026-10 sessions ran on
-  `claude-opus-5` throughout.
+- **AI tool:** Claude (Anthropic), via the Claude / Cowork interface and, from
+  2026-10, Claude Code. Model identifier `claude-opus-4-8` for the 2026-08
+  sessions; the 2026-09 session was switched to `claude-opus-5` partway through,
+  the 2026-10 sessions ran on `claude-opus-5` throughout, and the later sessions
+  (2026-10 to 2026-12, marked "Claude Opus 5.5" in the commit trailers) ran on
+  `claude-opus-5-5`.
 - **Human authors:** Diogo B. Provete (directing), plus co-authors (Larissa,
   Liliana; Tessa prospective)
 - **Where the verbatim record lives:** the full conversation transcript in the
