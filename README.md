@@ -89,7 +89,7 @@ fraction of sites verified:
 | `06_manuscript_figures.R` | superseded by `14`: earlier drawing of the coverage of b1 against verification and of the intensity grid | `manuscript/figures/fig6_*`, `fig7_*` |
 | `07_revision_checks.R` | revision checks refitted with crywolf: cost of the occupancy covariate in the false-positive process under homogeneous false positives, a site random effect on the false-positive rate under unstructured heterogeneity, and leave-one-site-out cross-validation and posterior predictive checks under structured confusion; 100 replicates per cell | `data/fp_revision_results.rds` |
 | `08_observation_confirmation.R` | structured confusion (effect 1.5) under the observation-confirmation design, 5%, 10% or 30% of the automated occasions checked, plus two homogeneous cells; 100 replicates per cell | `data/fp_obsconfirm_results.rds` |
-| `09_revision_summary.R` | summaries, tables and figures of 07, 08 and 10 | `data/fp_revision_summary.rds`, `analysis/tables/`, `analysis/figures/` |
+| `09_revision_summary.R` | summaries, tables and figures of 07, 08, 10, 11, 12 and 17 | `data/fp_revision_summary.rds`, `analysis/tables/`, `analysis/figures/` |
 | `10_obsconfirm_weak.R` | the design of 08 at the confusion effects 0.5 and 1.0 | `data/fp_obsconfirm_weak_results.rds` |
 | `12_random_fp_long.R` | the site random effect on the false-positive rate of 07 refitted with 2,000 + 2,000 iterations to the same 400 unstructured datasets | `data/fp_revision_rfp_long_results.rds` |
 | `11_obsconfirm_clare.R` | the design of 08 with false positives on the occupancy covariate itself (correlation 1.0), effects 0.5, 1.0 and 1.5, plus an occupancy model that ignores false positives | `data/fp_obsconfirm_clare_results.rds` |
@@ -97,6 +97,7 @@ fraction of sites verified:
 | `14_figs_3_5_6.R` | Figures 3 (the three regimes), 5 (coverage of b1 against verification, four models) and 6 (the intensity grid), from the summaries only | `manuscript/figures/Fig3_*`, `Fig5_*`, `Fig6_*` |
 | `15_nightjar.R` | the nightjar example: six fits of crywolf 1.9.0 to its curiango data, at four classifier thresholds, with the random draw of verified recordings (main analysis) or all of them (`VERIFIED=all`, sensitivity analysis) | `data/nightjar_fits.rds`, `data/nightjar_fits_all.rds`, `data/nightjar_fit_random_repeat.rds` |
 | `16_fig7_nightjar.R` | Figure 7: the nightjar example by threshold | `manuscript/figures/Fig7_*` |
+| `17_random_fp_structured.R` | the site random effect on the false-positive rate, 2,000 + 2,000 iterations, on the 400 datasets of the four structured core cells of `07`, paired with its constant-rate and fp ~ x fits | `data/fp_revision_rfp_struct_results.rds` |
 
 All Stan fits used four chains of 1,000 warm-up and 1,000 sampling iterations,
 with a target acceptance rate of 0.95, parallelized across fits with **furrr**.

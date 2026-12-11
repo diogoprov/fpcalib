@@ -258,6 +258,47 @@ claim("Results 10", "preferred that model by more than four units of ELPD in 94�
 claim("Results 10", "against at most 1% with homogeneous false positives", "1",
       pct(max(det$loo_prefers_fp_x_4[det$regime == "homogeneous"])))
 
+# site random effect on p10 in the four structured core cells (17_random_fp_structured.R)
+rs <- arrange(rev$random_fp_struct, p10, verified_coverage)
+st <- \(m) arrange(filter(fits, regime == "structured", model == m), p10, verified_coverage)
+fx <- st("fp_x"); c0 <- st("constant")
+lo <- \(d) d$p10 == 0.05
+two <- \(x, f = pct) paste(f(x[1]), "and", f(x[2]))
+claim("Results 10", "site random-effect model covered the environmental effect in 73% and 87%",
+      "73 and 87", two(rs$slope.coverage[lo(rs)]))
+claim("Results 10", "against 48% and 63% for the practical fix", "48 and 63",
+      two(fx$slope.coverage[lo(fx)]))
+claim("Results 10", "and 10% and 13% for the constant-rate model", "10 and 13",
+      two(c0$slope.coverage[lo(c0)]))
+claim("Results 10", "At the higher rate, its coverage was 0.23 and 0.45", "0.23 and 0.45",
+      two(rs$slope.coverage[!lo(rs)], num))
+claim("Results 10", "against 0.12 and 0.20 for the practical fix", "0.12 and 0.20",
+      two(fx$slope.coverage[!lo(fx)], num))
+claim("Results 10", "and 0.00 for the constant-rate model", "0.00",
+      num(max(c0$slope.coverage[!lo(c0)])))
+claim("Results 10", "Its bias ... +0.14 to +0.21 at the lower rate", "+0.14–+0.21",
+      rng(rs$slope.bias[lo(rs)], f = \(x, d) num(x, d, plus = TRUE)))
+claim("Results 10", "and +0.38 to +0.55 at the higher rate", "+0.38–+0.55",
+      rng(rs$slope.bias[!lo(rs)], f = \(x, d) num(x, d, plus = TRUE)))
+claim("Results 10", "against +0.22 to +0.28", "+0.22–+0.28",
+      rng(fx$slope.bias[lo(fx)], f = \(x, d) num(x, d, plus = TRUE)))
+claim("Results 10", "and +0.52 to +0.62 for the practical fix", "+0.52–+0.62",
+      rng(fx$slope.bias[!lo(fx)], f = \(x, d) num(x, d, plus = TRUE)))
+claim("Results 10", "mean width 0.62–0.72", "0.62–0.72", rng(rs$slope.width))
+claim("Results 10", "against 0.54–0.62 for the practical fix", "0.54–0.62", rng(fx$slope.width))
+claim("Results 10", "and 0.50–0.53 for the constant-rate model", "0.50–0.53", rng(c0$slope.width))
+claim("Results 10", "R̂ exceeded 1.01 in 1–25% of the fits", "1–25%", rng_pct(rs$rhat_over_1.01))
+claim("Results 10", "none had divergent transitions", "0", pct(max(rs$divergent)))
+rl <- rev$random_fp_struct_loo
+claim("Results 10", "to the constant-rate model by more than four units of ELPD in 399 of the 400",
+      "399", as.character(sum(rl$n * rl$loo_prefers_random_fp_4 * (rl$against == "constant"))))
+claim("Results 10", "and to the practical fix in 34–39% of replicates at the lower rate", "34–39%",
+      rng_pct(rl$loo_prefers_random_fp_4[rl$against == "fp_x" & rl$p10 == 0.05]))
+claim("Results 10", "and in 86–95% at the higher rate", "86–95%",
+      rng_pct(rl$loo_prefers_random_fp_4[rl$against == "fp_x" & rl$p10 == 0.20]))
+claim("Results 10", "The PPC flagged none of the site random-effect fits", "0",
+      pct(max(rl$ppc_flags_random_fp_05)))
+
 # observation confirmation: share of the bias of the naive model removed
 oc <- rev$obsconfirm_clare
 red <- oc |>
