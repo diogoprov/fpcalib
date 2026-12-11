@@ -38,7 +38,7 @@ run in seconds without them.
    observation-confirmation design, with 5%, 10% or 30% of the automated
    occasions checked, plus two homogeneous cells. Writes
    `data/fp_obsconfirm_results.rds`.
-9. `09_revision_summary.R`: summaries, tables and figures of 07, 08 and 10.
+9. `09_revision_summary.R`: summaries, tables and figures of 07, 08, 10, 11, 12 and 17.
    Writes `data/fp_revision_summary.rds`, `analysis/tables/` and
    `analysis/figures/` (the last two not tracked by git).
 10. `10_obsconfirm_weak.R`: the design of 08 at the weaker confusion effects

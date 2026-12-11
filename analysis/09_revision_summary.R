@@ -14,11 +14,12 @@
 #     same summaries at the weaker confusion effects 0.5 and 1.0, and, from
 #     11_obsconfirm_clare.R, at correlation 1.0 with a model ignoring false
 #     positives; and, from 12_random_fp_long.R, item 3 with 2000 + 2000
-#     iterations;
+#     iterations; and, from 17_random_fp_structured.R, random_fp in the four
+#     structured core cells, compared by LOO with fp ~ 1 and fp ~ x;
 #   item 5 (01_run_simulation.R): interval width and RMSE of the main study.
 # Reads the per-task files in data/revision_jobs/, data/obsconfirm_jobs/,
 # data/obsconfirm_weak_jobs/, data/obsconfirm_clare_jobs/ and
-# data/revision_rfp_long_jobs/,
+# data/revision_rfp_long_jobs/ and data/revision_rfp_struct_jobs/,
 # so it also works on a run still in progress. Writes
 # data/fp_revision_summary.rds, CSV tables in analysis/tables/ and figures
 # in analysis/figures/ (neither tracked by git).
@@ -121,6 +122,32 @@ if (!is.null(long)) {
     function(g) stats::median(g$min_ess_bulk, na.rm = TRUE), numeric(1))[
       paste(out$random_fp_long$p10, out$random_fp_long$verified_coverage, sep = ".")]
   out$random_fp_long_progress <- c(datasets = nrow(long), fits = nrow(long))
+}
+# random_fp in the four structured core cells (17_random_fp_structured.R),
+# paired by dataset with the fp ~ 1 and fp ~ x fits of 07_revision_checks.R
+struct <- read_jobs(file.path("data", "revision_rfp_struct_jobs"))
+if (!is.null(struct)) {
+  out$random_fp_struct <- summarise_fits(struct, c("regime", "p10", "verified_coverage"))
+  ref <- rev[rev$regime == "structured" & rev$model %in% c("constant", "fp_x"), ]
+  # ELPD of random_fp minus each reference model, on the same dataset
+  vs <- function(m) {
+    r <- ref[ref$model == m, c("rep", "cell", "elpd_i")]
+    j <- merge(struct[, c("rep", "cell", "p10", "verified_coverage", "elpd_i", "ppc_p", "ok")],
+               r, by = c("rep", "cell"), suffixes = c("", "_ref"))
+    j <- j[j$ok, ]
+    j$elpd_diff <- purrr::map2_dbl(j$elpd_i, j$elpd_i_ref, \(a, b) sum(a - b))
+    j$against <- m
+    j[, c("against", "p10", "verified_coverage", "elpd_diff", "ppc_p")]
+  }
+  cmp_s <- rbind(vs("constant"), vs("fp_x"))
+  out$random_fp_struct_loo <- purrr::map(
+    split(cmp_s, cmp_s[c("against", "p10", "verified_coverage")], drop = TRUE),
+    function(g) cbind(g[1, c("against", "p10", "verified_coverage")], n = nrow(g),
+                      loo_prefers_random_fp_4 = mean(g$elpd_diff > 4),
+                      median_elpd_diff = stats::median(g$elpd_diff),
+                      ppc_flags_random_fp_05 = mean(g$ppc_p < 0.05))) |>
+    purrr::list_rbind()
+  out$random_fp_struct_progress <- c(datasets = nrow(struct), fits = nrow(struct))
 }
 # false positives on the occupancy covariate itself (11_obsconfirm_clare.R)
 clare <- read_jobs(file.path("data", "obsconfirm_clare_jobs"))
