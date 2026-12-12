@@ -7,16 +7,20 @@ requirements. Maintain it as a running file.
 - **Project:** Bayesian false-positive occupancy calibration (fpcalib), and the
   revision of JAV-03737 (Journal of Avian Biology), which shares the same
   false-positive occupancy model.
-- **AI tool:** Claude (Anthropic), via the Claude / Cowork interface. Model
-  identifier `claude-opus-4-8` for the 2026-08 sessions; the 2026-09 session was
-  switched to `claude-opus-5` partway through, and the 2026-10 sessions ran on
-  `claude-opus-5` throughout.
+- **AI tool:** Claude (Anthropic), via the Claude / Cowork interface and, from
+  2026-10, Claude Code. Model identifier `claude-opus-4-8` for the 2026-08
+  sessions; the 2026-09 session was switched to `claude-opus-5` partway through,
+  the 2026-10 sessions ran on `claude-opus-5` throughout, and the later sessions
+  (2026-10 to 2026-12, marked "Claude Opus 5.5" in the commit trailers) ran on
+  `claude-opus-5-5`.
 - **Human authors:** Diogo B. Provete (directing), plus co-authors (Larissa,
   Liliana; Tessa prospective)
 - **Where the verbatim record lives:** the full conversation transcript in the
   Claude app is the primary, faithful record. This file is a curated summary,
   not a substitute for it.
 - **Status of JAV-03737:** accepted 2026-10-13.
+- **Status of the MEE manuscript:** submitted to *Methods in Ecology and Evolution*
+  on 2026-12-11; preprint posted on bioRxiv the same day.
 
 ## The three layers of traceability (keep all three)
 
@@ -150,6 +154,11 @@ that the outputs were reviewed rather than accepted.*
   reference list. Crossref showed the paper is 2026 (*Ecography* 2026: e07402),
   so the AI reverted your insertion with a nested tracked revision and corrected
   the list entry instead, rather than silently keeping either version.
+- **The AI started on the wrong file and corrected itself (2026-12-11).** It
+  began swapping Figures 3 and 4 in the working `.docx` before noticing, from
+  the modification time, that you were revising the submission file directly.
+  It switched to that file and kept a backup of both; regenerating the
+  submission file from the older working file would have erased your edits.
 - **References were not deleted unilaterally.** Six entries with no citation in
   the body were flagged for your decision rather than removed, and the three
   alphabetical reorderings were left as manual edits, on the grounds that
@@ -180,6 +189,10 @@ tracked changes under the author name "Claude".*
 | 2026-10-28 | Figures 3–6 redrawn (visualisation) | Merged the two caterpillar figures into Figure 4 (script 13) and redrew Figures 3, 5 and 6 in the style of the nightjar figure (script 14), from the same summaries; checked every plotted value against the text | You asked for the merge and for figures consistent with the meeting slides | `analysis/13_*`, `analysis/14_*`, `manuscript/figures/Fig3_*`–`Fig6_*` |
 | 2026-10-29 | Reproduction document (validation) | Wrote `manuscript/reproduce.qmd`, which recomputes the 82 numbers of the Results and Discussion and stops if the text disagrees with the data; it found one rounding error in the text (+0.61 for +0.60) and nightjar numbers taken from a different run than Figure 7. Moved the nightjar fits (script 15, crywolf 1.9.0 in a private library), Figure 7 (16) and Appendix S1 into the compendium; the appendix renders to the same text as before | You approved the plan and decide how the text is corrected | `manuscript/reproduce.qmd`, `manuscript/appendix-S1.qmd`, `analysis/15_*`, `analysis/16_*` |
 | 2026-12-11 | Site random effect under structured confusion (formal analysis) | Wrote script 17, which fits the site random effect on the false-positive rate with 2,000 + 2,000 iterations to the 400 datasets of the four structured core cells, paired with the constant-rate and p10 ~ x fits; ran it on EC2 (0.86 h), summarised it in script 09 and added 23 numbers to `reproduce.qmd` (105 in all). The result contradicted the AI's prediction that the random effect would not absorb the part of the confusion tied to the occupancy covariate | A coauthor asked for this model; you approved the run and the new text, and the render of `reproduce.qmd` stops if any number disagrees | `analysis/17_random_fp_structured.R`, `data/fp_revision_rfp_struct_results.rds`, release 0.5.0 |
+| 2026-12-11 | Submission package (writing, project administration) | Added the running head, funding and CRediT roles to the title page as tracked changes, taking the funding text from your recent manuscripts; drafted the cover letter, a list of suggested reviewers with conflicts and sourced emails, the Statement of Inclusion and the word count by section; updated the AI-use disclosure (models, dates, interface) | You edited and approved every text; the suggested MEE editors could not be verified (the Wiley page blocked automated access) and were left for you to check; two reviewer emails were not found and were left blank rather than guessed | `02_Title_page.docx`, `04_Cover_letter.docx`, `05_Sugestoes_revisores_editores.md` (submission folder) |
+| 2026-12-11 | Terminology (writing) | Suggested "condition" for the factor crossings that a coauthor objected to calling "cells", because "scenario" already names the three regimes; then checked all 34 uses in the main text and flagged three fixes and 29 remaining "cell" in Appendix S1 | You made the replacement in the text and Table 1 yourself | — |
+| 2026-12-11 | Figures 3 and 4 redesigned (visualisation) | Made prototypes of both figures (Figure 4 as a 2 x 2 grey/red caterpillar and as a zip plot), then ported the chosen designs into scripts 13 and 14, added the Monte Carlo band (±2 SE for 100 replicates) to Figure 3, and swapped both figures and the matching caption sentences into the submitted main text as tracked changes; the reject view was checked to equal your file and the accept view to differ only in the two figures and captions | You chose the 2 x 2 grey/red design for Figure 4 and approved each commit; these changes postdate release 0.5.0 | `analysis/13_fig4_caterpillars.R`, `analysis/14_figs_3_5_6.R`, `manuscript/figures/Fig3_*`, `Fig4_*` |
+| 2026-12-11 | Preprint (project administration) | Built the identified version of the submitted main text (authors, affiliations and ORCIDs from the title page; anonymous-mirror links replaced by the GitHub and Zenodo links; acknowledgements, contributions and conflict of interest restored) and exported it and Appendix S1 to PDF through Word | You checked the PDFs and posted the preprint | preprint folder in the project's Box directory |
 
 ## What to keep, to report later (checklist)
 

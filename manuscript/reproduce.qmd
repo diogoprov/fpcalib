@@ -80,7 +80,7 @@ mw <- rev$main_width_rmse
 
 ## Figure 3: the three false-positive regimes
 
-```{r fig3, fig.width=7, fig.height=3.125}
+```{r fig3, fig.width=7, fig.height=3.2}
 # each script runs in its own environment, so its objects stay out of the way
 run <- function(script) { e <- new.env(); source(script, local = e); e }
 figs356 <- run("analysis/14_figs_3_5_6.R")
@@ -97,6 +97,7 @@ claim("Results 1", "bias of −0.03 for the environmental effect", "−0.03",
       num(mean(h$stan_b1_bias)))
 claim("Results 1", "occuFP matched it (coverage of 0.94 and 0.96)", "0.94 and 0.96",
       paste(num(mean(h$occufp_p10_coverage95)), "and", num(mean(h$occufp_b1_coverage95))))
+claim("Results 1", "occuFP ... and a bias of −0.02", "−0.02", num(mean(h$occufp_b1_bias)))
 
 u <- core(filter(main, regime == "unstructured"))
 claim("Results 2", "the coverage of the rate itself fell to 0.00", "0.00",
@@ -108,6 +109,10 @@ claim("Results 2", "0.91–0.92 at the lower", "0.91–0.92",
       rng(u$stan_b1_coverage95[u$p10 == 0.05]))
 claim("Results 2", "0.65–0.74 at the higher false-positive rate", "0.65–0.74",
       rng(u$stan_b1_coverage95[u$p10 == 0.20]))
+claim("Results 2", "a bias of +0.04 to +0.08 at the lower", "+0.04–+0.08",
+      rng(u$stan_b1_bias[u$p10 == 0.05], f = \(x, d) num(x, d, plus = TRUE)))
+claim("Results 2", "and +0.18 to +0.19 at the higher false-positive rate", "+0.18–+0.19",
+      rng(u$stan_b1_bias[u$p10 == 0.20], f = \(x, d) num(x, d, plus = TRUE)))
 
 s <- core(filter(main, regime == "structured"))
 claim("Results 3", "coverage of the false-positive rate fell to 0.04", "0.04",
