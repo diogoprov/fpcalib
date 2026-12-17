@@ -39,3 +39,24 @@ authors:
   - given-names: "Larissa S. M."
     family-names: "Sugai"
     orcid: "https://orcid.org/0000-0002-6248-291X"
+references:
+  - type: article
+    title: "Methodological choices influence ecological inference in passive acoustic monitoring of a Neotropical nightjar"
+    authors:
+      - given-names: "Liliana"
+        family-names: "Piatti"
+      - given-names: "Daiene L. H."
+        family-names: "de Sousa"
+      - given-names: "Beatriz dos S."
+        family-names: "Oliveira"
+      - given-names: "Alyson V."
+        family-names: "de Melo"
+      - given-names: "Larissa S. M."
+        family-names: "Sugai"
+      - given-names: "Diogo B."
+        family-names: "Provete"
+    journal: "Journal of Avian Biology"
+    year: 2026
+    issue: "6"
+    start: "e03737"
+    doi: 10.1002/jav.03737
