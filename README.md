@@ -23,6 +23,11 @@ checks, is the R package **crywolf** (https://github.com/diogoprov/crywolf).
 This compendium stays frozen at the code that produced the results of the
 manuscript.
 
+The empirical example (`15_nightjar.R`, Figure 7) uses the acoustic monitoring
+data of the Common Pauraque (*Nyctidromus albicollis*) in the Pantanal
+published by Piatti et al. (2026), whose data and code are archived at
+doi:[10.5281/zenodo.21795898](https://doi.org/10.5281/zenodo.21795898).
+
 ## The model
 
 A Bayesian single-season occupancy model with false positives, following the
@@ -181,6 +186,11 @@ Miller, D. A., Nichols, J. D., McClintock, B. T., Grant, E. H. C., Bailey,
 L. L., & Weir, L. A. (2011). Improving occupancy estimation when two types of
 observational error occur: non-detection and species misidentification.
 *Ecology*, 92, 1422–1428. https://doi.org/10.1890/10-1396.1
+
+Piatti, L., de Sousa, D. L. H., Oliveira, B. dos S., de Melo, A. V., Sugai,
+L. S. M., & Provete, D. B. (2026). Methodological choices influence ecological
+inference in passive acoustic monitoring of a Neotropical nightjar. *Journal
+of Avian Biology*, 2026(6), e03737. https://doi.org/10.1002/jav.03737
 
 ## License
 
